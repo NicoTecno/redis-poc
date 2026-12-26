@@ -1,0 +1,160 @@
+:root {
+  --bg: #F1F4F8;
+  --surface: #FFFFFF;
+  --border: #DDE3EC;
+  --ink: #1A2130;
+  --hit: #6C4FE0;
+  --miss: #E8823D;
+  --muted: #7C8798;
+  --red: #C1544A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.tag {
+  font-size: 13px;
+  color: var(--hit);
+  border: 1px solid var(--hit);
+  border-radius: 100px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 28px;
+  max-width: 52ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-nombre {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+.badge-cache {
+  background: rgba(108, 79, 224, 0.12);
+  color: var(--hit);
+}
+
+.badge-api-externa {
+  background: rgba(232, 130, 61, 0.14);
+  color: var(--miss);
+}
+
+.precio {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.precio-vacio {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.metricas {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.metrica.hit {
+  color: var(--hit);
+}
+
+.banner-error {
+  font-size: 12px;
+  color: var(--red);
+}
+
+.card button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.card button:hover:not(:disabled) {
+  border-color: var(--hit);
+  color: var(--hit);
+}
+
+.card button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.card button:focus-visible {
+  outline: 2px solid var(--hit);
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
